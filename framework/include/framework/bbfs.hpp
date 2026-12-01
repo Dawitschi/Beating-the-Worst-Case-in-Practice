@@ -9,3 +9,4 @@ struct SearchResult {
 
 SearchResult bfs(const Graph& G, node source, node target ); 
 SearchResult bibfs(const Graph& G, node source, node target);
+SearchResult bibfs_without_edge(const Graph& G, node source, node target);
