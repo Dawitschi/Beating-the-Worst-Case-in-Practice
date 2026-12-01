@@ -60,16 +60,16 @@ int get_detour_distance(const Graph& G, node u, node v) {
 
 } // namespace
 
-double DetourDistance::computeLocality(const Graph& G) {
+double DetourDistance::computeLocality(const Graph& G, unsigned sampleNodes, unsigned seed) {
     const unsigned n = G.n();
     const unsigned m = G.m();
     if (n <= 2 || m == 0) {
         return -1.0;
     }
 
-    std::mt19937 rng(42);
+    std::mt19937 rng(seed);
 
-    const double avg_non_adj = estimate_avg_non_adj_distance(G, 100, rng);
+    const double avg_non_adj = estimate_avg_non_adj_distance(G, sampleNodes, rng);
     const double denom = avg_non_adj - 2.0;
 
     if (denom <= 1e-9) {

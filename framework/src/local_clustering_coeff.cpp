@@ -1,7 +1,7 @@
 #include "framework/locality.hpp"
 #include <vector>
 
-double LocalClusteringCoeff::computeLocality(const Graph& G) {
+double LocalClusteringCoeff::computeLocality(const Graph& G, unsigned /*sampleNodes*/, unsigned /*seed*/) {
     const unsigned n = G.n();
     if (n == 0) return 0.0;
 
