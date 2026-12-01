@@ -9,3 +9,7 @@ instances/
 .idea
 
 .Rproj.user
+
+*.gr
+*.csv
+*.zip
