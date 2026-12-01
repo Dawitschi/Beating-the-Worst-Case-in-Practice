@@ -109,3 +109,17 @@ writing `variants_log.csv` in the current working directory:
 
 Both batch commands overwrite their CSV. See
 [evaluation/README.md](../evaluation/README.md#vertex-cover) for plotting the logs.
+
+
+## Locality Metrics - Local Cluestering Coefficient - Global Cluestering Coefficient -  Detour Distance
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
+
+./build/cli/run_locality <graph_directory> -o results/locality.csv -n 100 --seed 42
+
+# Pairwise locality comparisons colored by Dominance reduction ratio (c / n)
+Rscript scripts/plot_local_vs_global.R locality_results.csv dominance_log.csv
+Rscript scripts/plot_local_vs_detour.R locality_results.csv dominance_log.csv
+Rscript scripts/plot_global_vs_detour.R locality_results.csv dominance_log.csv
