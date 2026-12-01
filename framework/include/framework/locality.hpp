@@ -29,20 +29,20 @@ public:
 class GlobalClusteringCoeff : public Locality {
 public:
     ~GlobalClusteringCoeff() override = default;
-    double computeLocality(const Graph& G) override;
+    double computeLocality(const Graph& G, unsigned sampleNodes, unsigned seed) override;
     std::string localityName() override;
 };
 
 class LocalClusteringCoeff : public Locality {
 public:
     ~LocalClusteringCoeff() override = default;
-    double computeLocality(const Graph& G) override;
+    double computeLocality(const Graph& G, unsigned sampleNodes, unsigned seed) override;
     std::string localityName() override;
 };
 
 class DetourDistance : public Locality {
 public:
     ~DetourDistance() override = default;
-    double computeLocality(const Graph& G) override;
+    double computeLocality(const Graph& G, unsigned sampleNodes, unsigned seed) override;
     std::string localityName() override;
 };
