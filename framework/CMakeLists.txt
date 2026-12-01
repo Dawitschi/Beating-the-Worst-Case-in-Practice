@@ -16,7 +16,7 @@ set(HEADERS
 )
 
 set(SOURCE_FILES
-    src/coreCentrality.cpp
+        src/density_Locality.cpp
     src/graph.cpp
     src/graph_parser.cpp
     src/graph_writer.cpp
@@ -30,6 +30,7 @@ set(SOURCE_FILES
     src/global_clustering_coeff.cpp
     src/local_clustering_coeff.cpp
     src/detour_distance.cpp
+    src/ClosenessCentrality.cpp
 
 )
 

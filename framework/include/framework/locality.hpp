@@ -6,14 +6,21 @@
 class Locality {
 public:
     virtual ~Locality() = default;
-    virtual double computeLocality(const Graph& G) = 0;
+    virtual double computeLocality(const Graph& G, unsigned sampleNodes, unsigned seed) = 0;
     virtual std::string localityName() = 0;
 };
 
-class CoreCentrality : public Locality {
+class Density : public Locality {
     public:
-    ~CoreCentrality() override = default;
-    double computeLocality(const Graph &G) override ;
+    ~Density() override = default;
+    double computeLocality(const Graph &G, unsigned sampleNodes, unsigned seed) override;
+    std::string localityName() override;
+};
+
+class ClosenessLocality : public Locality {
+public:
+    ~ClosenessLocality() override = default;
+    double computeLocality(const Graph &G, unsigned sampleNodes, unsigned seed) override;
     std::string localityName() override;
 };
 
