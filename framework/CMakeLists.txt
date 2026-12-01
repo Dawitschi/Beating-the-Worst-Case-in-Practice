@@ -12,6 +12,7 @@ set(HEADERS
     include/framework/dominance.hpp
     include/framework/dominance_with_diff_var.hpp
     include/framework/locality.hpp
+
 )
 
 set(SOURCE_FILES
@@ -26,6 +27,10 @@ set(SOURCE_FILES
     src/dominance.cpp
     src/dominance_with_diff_var.cpp
     src/bbfs.cpp
+    src/global_clustering_coeff.cpp
+    src/local_clustering_coeff.cpp
+    src/detour_distance.cpp
+
 )
 
 # create a library of the framework
