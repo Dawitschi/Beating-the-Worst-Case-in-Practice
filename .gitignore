@@ -8,3 +8,4 @@ cmake-build-debug
 instances/
 .idea
 
+.Rproj.user
