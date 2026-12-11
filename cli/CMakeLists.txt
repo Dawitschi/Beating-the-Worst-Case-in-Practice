@@ -3,10 +3,10 @@ set(EXECUTABLE_FILES
     run.cpp
     convert_to_edgelist.cpp
     graph_generator.cpp
-    run_dominance.cpp
+        algorithms/run_dominance.cpp
     run_dominance_with_diff_var.cpp
-    bbfs.cpp
-    run_locality.cpp
+        algorithms/bbfs.cpp
+        run_locality.cpp
 )
 
 foreach (file ${EXECUTABLE_FILES})
@@ -16,9 +16,9 @@ foreach (file ${EXECUTABLE_FILES})
 endforeach ()
 
 # Graph-only CSV generation for the R analysis.
-add_executable(graph_properties ../evaluation/graph_properties.cpp)
+add_executable(graph_properties measurements/graph_properties.cpp)
 target_link_libraries(graph_properties PRIVATE framework)
 
-add_executable(degrees ../evaluation/sheet2/exercise1/degrees.cpp)
+add_executable(degrees degrees.cpp)
 target_link_libraries(degrees PRIVATE framework)
 
