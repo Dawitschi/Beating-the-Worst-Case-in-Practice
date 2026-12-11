@@ -41,9 +41,9 @@ int main(int argc, char **argv) {
             }
         }
 
-        std::sort(graphs.begin(), graphs.end(), [](const fs::path& a, const fs::path& b) {
-            return std::stoull(a.stem().string()) < std::stoull(b.stem().string());
-        });
+        //std::sort(graphs.begin(), graphs.end(), [](const fs::path& a, const fs::path& b) {
+        //    return std::stoull(a.stem().string()) < std::stoull(b.stem().string());
+        //});
 
         if (graphs.empty()) {
             throw std::runtime_error("No .gr files found");
@@ -63,9 +63,9 @@ int main(int argc, char **argv) {
         auto *l = new LocalClusteringCoeff();
         auto *d = new DetourDistance();
         
-        locality.push_back(c);
-        locality.push_back(closeness);
-        locality.push_back(g);
+        //locality.push_back(c);
+        //locality.push_back(closeness);
+        //locality.push_back(g);
         locality.push_back(l);
         locality.push_back(d);
         file << std::setprecision(12);

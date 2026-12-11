@@ -15,9 +15,9 @@
 namespace fs = std::filesystem;
 
 int main() {
-    const fs::path graph_directory = "instances/graphs";
-    const fs::path output_file = "evaluation/sheet2/exercise1/degree-samples.csv";
-    const fs::path temporary_file = "evaluation/sheet2/exercise1/graph-summary.csv.tmp";
+    const fs::path graph_directory = "graphGeneration/tenGraphs";
+    const fs::path output_file = "evaluation/sheet2/exercise1/newGraphs.csv";
+    const fs::path temporary_file = "evaluation/sheet2/exercise1/newGraph-summary.csv.tmp";
 
     try
     {
@@ -42,16 +42,16 @@ int main() {
             const unsigned sample_count = std::min<std::size_t>(512, G.n());
             if (G.n() == 0) throw std::runtime_error("Empty graph: " + files[i].string());
             ComponentStructure components(G);
-            if (components.nr_components() != 1) {
-                throw std::runtime_error("Expected a connected graph: " + files[i].string());
-            }
+            //if (components.nr_components() != 1) {
+             //   throw std::runtime_error("Expected a connected graph: " + files[i].string());
+            //}
             out << files[i].filename().string() << ','
                 << seed << ",\"";
             std::uniform_int_distribution<node> pick_node(0, G.n() - 1);
             std::unordered_set<node> seen;
 
             std::vector<node> degree; 
-            std::vector<node> secondDegree; 
+            std::vector<node> secondDegree;
 
             while (seen.size() < sample_count) {
                 const node v = pick_node(rng);

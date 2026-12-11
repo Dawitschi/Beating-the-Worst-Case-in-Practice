@@ -1,0 +1,19 @@
+graph,graph_nodes,graph_edges,localityMeasure, locality,number_of_nodes
+"ER_8.gr",2689,214395,LocalClusteringCoeff,0.0593662456612,10
+"ER_8.gr",2689,214395,DetourDistance,-1,10
+"MOC_4.gr",5568,1706231,LocalClusteringCoeff,0.110092556861,10
+"MOC_4.gr",5568,1706231,DetourDistance,-1,10
+"HYP_4.gr",5465,17357,LocalClusteringCoeff,0.732651201322,10
+"HYP_4.gr",5465,17357,DetourDistance,0.99,10
+"CRG_8.gr",2689,224533,LocalClusteringCoeff,0.0630261775224,10
+"CRG_8.gr",2689,224533,DetourDistance,-1,10
+"HYP_0.gr",2371,7094,LocalClusteringCoeff,0.733179385832,10
+"HYP_0.gr",2371,7094,DetourDistance,0.98,10
+"MOC_0.gr",2417,698941,LocalClusteringCoeff,0.239415924455,10
+"MOC_0.gr",2417,698941,DetourDistance,-1,10
+"HYP_1.gr",6201,20028,LocalClusteringCoeff,0.737475232202,10
+"HYP_1.gr",6201,20028,DetourDistance,1,10
+"MOC_1.gr",6302,7285897,LocalClusteringCoeff,0.366954136948,10
+"MOC_1.gr",6302,7285897,DetourDistance,-1,10
+"ER_9.gr",5211,236887,LocalClusteringCoeff,0.0175186131283,10
+"ER_9.gr",5211,236887,DetourDistance,0.2,10
