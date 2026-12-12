@@ -32,7 +32,7 @@ int main() {
         std::ofstream out(temporary_file);
         if (!out) throw std::runtime_error("Cannot open output CSV");
         out << std::setprecision(15);
-        out << "graph, seed, degrees, secondDegrees\n";
+        out << "graph, seed, degrees, secondDegrees, heterogenity\n";
 
         const unsigned seed = 42;
         std::mt19937 rng(seed);
@@ -72,6 +72,15 @@ int main() {
             for (node n : secondDegree) {
                 out << n << ' ';
             }
+            double sum = std::accumulate(degree.begin(), degree.end(), 0.0);
+            double mean = sum / degree.size();
+
+            std::vector<double> diff(degree.size());
+            std::transform(degree.begin(), degree.end(), diff.begin(),
+                        std::bind2nd(std::minus<double>(), mean));
+            double sq_sum = std::inner_product(diff.begin(), diff.end(), diff.begin(), 0.0);
+            double stdev = std::sqrt(sq_sum / degree.size());
+            out << std::log(stdev/mean) << ' ';
             out << "\"\n";
             std::cout << (i + 1) << '/' << files.size() << " graphs" << std::endl;
         }
