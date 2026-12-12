@@ -16,3 +16,6 @@ add_subdirectory(framework)
 add_subdirectory(cli)
 add_subdirectory(test)
 
+find_package(OpenMP REQUIRED)
+
+target_link_libraries(hypergirgs PUBLIC OpenMP::OpenMP_CXX)

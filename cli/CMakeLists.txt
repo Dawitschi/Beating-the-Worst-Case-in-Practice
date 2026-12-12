@@ -6,7 +6,7 @@ set(EXECUTABLE_FILES
         algorithms/run_dominance.cpp
     run_dominance_with_diff_var.cpp
         algorithms/bbfs.cpp
-        run_locality.cpp
+        measurements/run_locality.cpp
 )
 
 foreach (file ${EXECUTABLE_FILES})

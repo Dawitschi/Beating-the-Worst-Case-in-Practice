@@ -10,7 +10,7 @@ int main(int argc, char **argv) {
     CLI::App app{"Locality options"};
 
     std::string graph_directory;
-    std::string output_file = "instances/locality/locality.csv";
+    std::string output_file = "evaluation/graphValues/locality.csv";
     unsigned sample_count = 0;
     std::uint32_t seed = 42;
 
