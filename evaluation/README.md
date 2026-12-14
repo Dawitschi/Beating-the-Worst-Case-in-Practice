@@ -2,10 +2,12 @@
 
 All commands run from the **project root**, not from `evaluation/`. The analysis
 scripts use fixed paths, base R, and no command-line arguments. RStudio is
-optional; no extra R packages are needed for `bfs.R` or `sheet1_summary.R`.
+optional; no extra R packages are needed for `bfs.R`.
 
-The R analysis and graph-properties helper are marked as AI-generated for an
-initial exploration and learning R.
+The R analysis is marked as AI-generated for an initial exploration and learning R.
+Its `graph_properties` helper has been removed. The legacy BFS script still
+require an existing `evaluation/plots/graph-summary.csv`; `degrees` does not
+generate a compatible replacement.
 
 ## Workflow
 
@@ -13,7 +15,7 @@ Build the C++ programs:
 
 ```console
 rtk cmake -S . -B release -DCMAKE_BUILD_TYPE=Release
-rtk cmake --build release --target bbfs graph_properties -j4
+rtk cmake --build release --target bbfs -j4
 ```
 
 Place the exercise graphs directly inside `instances/graphs/`. Measure the two
@@ -27,21 +29,13 @@ rtk proxy ./release/cli/bbfs instances/graphs --nodes 10 --seed 42 --output eval
 45 pairs and 90 search calls per graph. This command overwrites the measurement
 CSV. See [cli/README.md](../cli/README.md) for arguments and measurement columns.
 
-Generate the graph overview once when the graph collection changes:
+Use an existing graph overview at `evaluation/plots/graph-summary.csv` that
+matches the graph collection. Its generator is no longer included.
 
-```console
-rtk proxy ./release/cli/graph_properties
-```
-
-This reads only the original graphs and writes `plots/graph-summary.csv`.
-It does not read algorithm timings or invoke R. The fixed input directory is
-`instances/graphs/`; only files directly inside it are considered.
-
-Generate figures or the exercise-sheet list independently:
+Generate figures:
 
 ```console
 rtk proxy Rscript evaluation/bfs.R
-rtk proxy Rscript evaluation/sheet1_summary.R
 ```
 
 Changing a plot does not require rerunning the searches or graph-property
@@ -53,17 +47,15 @@ Paths in this table are relative to the project root.
 
 | File | Producer | Contents / consumer |
 | --- | --- | --- |
-| `evaluation/bfs_results.csv` | `bbfs` CLI | Per-query measurements and paths; both R scripts read it. |
-| `evaluation/plots/graph-summary.csv` | `graph_properties` | One row of structural properties per graph; both R scripts read it. |
+| `evaluation/bfs_results.csv` | `bbfs` CLI | Per-query measurements and paths; the BFS R script reads it. |
+| `evaluation/plots/graph-summary.csv` | Removed `graph_properties` helper | Existing summary required by the BFS R script. |
 | `evaluation/plots/01-*.png` through `10-*.png` | `bfs.R` | Ten figures; plotting writes no CSVs. |
-| `evaluation/sheet1/graph-ranking.csv` | `sheet1_summary.R` | All graphs sorted by increasing measured runtime speedup, with timings, work counts, graph properties, retained/excluded pair counts, and the classification rule. |
-| `evaluation/sheet1/exercise2-candidates.txt` | `sheet1_summary.R` | Provisional low-speedup candidates, one filename per line, numerically ordered. |
 
 The old intermediate files `graph-structure.csv`, `graph-structure-results.csv`,
 `search-measurements.csv`, and `search-pairs.csv` are no longer needed or read.
-There is no `graph_summary.R`; the C++ program writes the graph overview directly.
+There is no `graph_summary.R` or current generator for the legacy graph overview.
 
-## Graph-property columns
+## Legacy graph-property columns
 
 `Graph` supplies the cleaned graph, degrees, neighbors, and edge lookup.
 `ComponentStructure` checks connectivity. The summary contains no runtime or
@@ -116,7 +108,7 @@ non-positive values on log axes cannot be plotted.
 
 ## Timing filter and interpretation
 
-Both R scripts use the explicit cutoff `max_search_ms <- 10000`. If **either**
+The BFS R script uses the explicit cutoff `max_search_ms <- 10000`. If **either**
 algorithm takes more than 10 seconds, the whole node pair is excluded before
 computing either algorithm's averages. The raw CSV is not edited. Plot footers
 show the cutoff and excluded-pair count. This exploratory cutoff removes the
@@ -126,23 +118,6 @@ The current experiment measures each query once and always runs BBFS first.
 Release builds still include the framework's sanitizer instrumentation. Timing
 comparisons therefore remain exploratory. Examined-edge counts describe search
 work independently of the measured wall-clock duration.
-
-## Exercise sheet 1 export
-
-The [sheet](https://scale.iti.kit.edu/_media/teaching/2026ws/beating_wc/sheet1.pdf)
-asks, in exercise 2, for graphs with little or no **asymptotic** speedup.
-`sheet1_summary.R` currently labels graphs with runtime speedup **at most 10x**
-as candidates. Change `low_speedup_threshold` in that file to explore the split.
-The CSV records the cutoff, algorithm variant, timing filter, correctness
-mismatches, and retained/excluded query counts. A graph with a correctness
-mismatch is flagged for inspection rather than put in the candidate list.
-
-A fixed measured speedup threshold does not prove asymptotic behavior. Also,
-the current BBFS alternates complete layers; the sheet requires selecting the
-next direction by estimated layer work. The candidate list is provisional until
-that implementation difference is addressed and the experiment is repeated.
-Exercise 3 needs vertex-cover reduction results and cannot be answered from
-these BFS measurements.
 
 ## Original R example
 

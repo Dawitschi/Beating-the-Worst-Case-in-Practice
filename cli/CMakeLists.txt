@@ -15,10 +15,6 @@ foreach (file ${EXECUTABLE_FILES})
     target_link_libraries(${executable} PRIVATE framework cli11)
 endforeach ()
 
-# Graph-only CSV generation for the R analysis.
-add_executable(graph_properties measurements/graph_properties.cpp)
-target_link_libraries(graph_properties PRIVATE framework)
-
-add_executable(degrees degrees.cpp)
-target_link_libraries(degrees PRIVATE framework)
+add_executable(degrees measurements/degrees.cpp)
+target_link_libraries(degrees PRIVATE framework cli11)
 

@@ -64,26 +64,12 @@ The algorithm implementations and `SearchResult` are in
 BBFS alternates complete layers. The work-balanced variant from sheet 1 is
 not implemented yet. Both searches currently use sets/maps for discovery state.
 
-## Graph-property overview
+## Legacy graph-property overview
 
-```console
-rtk proxy ./release/cli/graph_properties
-```
-
-No arguments are accepted. Fixed paths, relative to the project root:
-
-- Input: `.gr` files directly inside `instances/graphs/` (not recursive).
-- Output: `evaluation/plots/graph-summary.csv`.
-
-The source is [`evaluation/graph_properties.cpp`](../evaluation/graph_properties.cpp),
-registered as a CMake target in this directory. It uses the framework's `Graph`
-and `ComponentStructure` classes and requires nonempty connected graphs.
-Self-loops and duplicate edges are removed by `Graph`; ordinary cycles remain.
-
-This program needs no BFS measurement CSV. It writes via a temporary file and
-replaces the previous summary only after all graphs finish successfully.
-See [evaluation/README.md](../evaluation/README.md) for property definitions
-and the analysis workflow.
+The `graph_properties` program has been removed. The legacy R scripts still
+require its `evaluation/plots/graph-summary.csv`; an existing summary can be
+reused. The `degrees` CSV has a different schema and cannot replace it directly.
+See [evaluation/README.md](../evaluation/README.md) for property definitions.
 
 ## Vertex cover
 
