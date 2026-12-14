@@ -12,3 +12,4 @@ instances/
 
 *.gr
 *.zip
+.snakemake/
