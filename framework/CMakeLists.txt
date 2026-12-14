@@ -12,6 +12,8 @@ set(HEADERS
     include/framework/dominance.hpp
     include/framework/dominance_with_diff_var.hpp
     include/framework/locality.hpp
+        src/iFub.cpp
+        src/iFub.h
 
 )
 
@@ -31,6 +33,8 @@ set(SOURCE_FILES
     src/local_clustering_coeff.cpp
     src/detour_distance.cpp
     src/ClosenessCentrality.cpp
+        src/iFub.cpp
+        src/iFub.h
 
 )
 
