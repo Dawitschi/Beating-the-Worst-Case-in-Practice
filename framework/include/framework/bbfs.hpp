@@ -1,5 +1,5 @@
+#pragma once
 #include "graph.hpp"
-
 struct SearchResult {
     std::vector<node> path;
     unsigned path_length = 0;
