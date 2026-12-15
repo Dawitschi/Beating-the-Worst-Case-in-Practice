@@ -7,6 +7,7 @@ set(EXECUTABLE_FILES
     run_dominance_with_diff_var.cpp
     bbfs.cpp
     run_locality.cpp
+    run_girg_exp.cpp
 )
 
 foreach (file ${EXECUTABLE_FILES})
