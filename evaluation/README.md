@@ -151,3 +151,10 @@ Run the plots with `evaluation/vertex_cover/` as the working directory:
 rtk proxy python3 plot.py
 rtk proxy python3 plot_var.py
 ```
+## GIRG Generator
+Generating 2 plot. Plot for how heterogenity and locality changes while parameters(PLE, T) is changing.
+
+Plot comparing sheet1 graphs and graphs that is generating from GIRG with their performance on dominance rule and BiBFS.
+```
+Rscript evaluation/plottingScripts/GIRG_Generator/plot_girg.R evaluation/girg_generator_eva_res/girg_results.csv  evaluation/csvFiles/graphValues/sheet1_full.csv
+```

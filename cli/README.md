@@ -109,3 +109,13 @@ cmake --build build -j
 Rscript scripts/plot_local_vs_global.R locality_results.csv dominance_log.csv
 Rscript scripts/plot_local_vs_detour.R locality_results.csv dominance_log.csv
 Rscript scripts/plot_global_vs_detour.R locality_results.csv dominance_log.csv
+```
+## GIRG Generator
+`run_girg_exp` generates graph from GIRGs model across specified `ple` and `T` parameter ranges, computes their structural properties (`heterogeneity`, `locality`) alongside the performance metrics of the Vertex Cover dominance rule and the BiBFS algorithm, and logs all results into a single CSV file.
+
+```console
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target run_girg_exp -j
+./build/cli/run_girg_exp -N 20000 -k 10 -d 2 -r 5   --ple 2.1 2.25 2.4 2.55 2.75 3 3.35 3.9 5.1 25   --temp 0 0.4 0.53 0.62 0.7 0.76 0.82 0.88 0.94 0.9999   --bibfs-nodes 15 --loc-samples 200 -o girg_results.csv
+```
+
