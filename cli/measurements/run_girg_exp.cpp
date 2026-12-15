@@ -22,7 +22,7 @@
 #include "framework/timer.hpp"
 
 int main(int argc, char** argv) {
-
+    CLI::App app{"GIRG Experiment Runner"};
     int N = 10000;
     double deg = 10.0;
     int dim = 2;
