@@ -11,5 +11,5 @@ instances/
 .Rproj.user
 
 *.gr
-*.csv
 *.zip
+.snakemake/

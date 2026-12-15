@@ -13,7 +13,7 @@ The [ext_libs](ext_libs/) folder contains the [CLI11](https://github.com/CLIUtil
 Unit tests are located in [test](test/) and use [googletest](https://github.com/google/googletest).
 Moreover, [instances](./instances) includes some small instances for initial
 testing.  The folder [evaluation](./evaluation) contains example data and an [R script](https://en.wikipedia.org/wiki/R_(programming_language)) to visualize it.
-The BFS experiment, graph overview, plots, and exercise-sheet exports are documented below and in [evaluation/README.md](evaluation/README.md).
+The BFS experiment, graph overview, and plots are documented below and in [evaluation/README.md](evaluation/README.md).
 
 
 ## Using the Framework ##
@@ -47,7 +47,7 @@ rtk proxy ./release/cli/run instances/dolphins
 ```
 
 The available programs are `run`, `convert_to_edgelist`, `graph_generator`,
-`bbfs`, `graph_properties`, `run_dominance`, and
+`bbfs`, `degrees`, `run_locality`, `run_dominance`, and
 `run_dominance_with_diff_var`. See [cli/README.md](cli/README.md) for their
 arguments and outputs.
 
@@ -65,31 +65,22 @@ among them. Thus 10 nodes give 45 pairs and 90 algorithm runs per graph; `--node
 is **not** the number of sampled pairs. Both algorithms receive the same pairs.
 The output file is overwritten when the experiment starts.
 
-Generate the separate graph-properties overview once when the graphs change:
+The legacy R analysis requires `evaluation/plots/graph-summary.csv` from the
+removed `graph_properties` program. Existing summaries can still be used;
+`degrees` does not generate a compatible replacement.
 
-```console
-rtk proxy ./release/cli/graph_properties
-```
-
-This program has fixed paths and no command-line options. It reads only `.gr`
-files directly inside `instances/graphs/` and writes
-`evaluation/plots/graph-summary.csv`. It does not need BFS experiment results.
-It uses the existing `Graph` class for loading and graph access. Degree
-statistics are exact; locality is estimated from seeded samples.
-
-With R installed, generate the ten figures and the exercise-2 candidate list:
+With R installed, generate the ten figures:
 
 ```console
 rtk proxy Rscript evaluation/bfs.R
-rtk proxy Rscript evaluation/sheet1_summary.R
 ```
 
-These scripts use base R, fixed project-relative paths, and no command-line
+This script uses base R, fixed project-relative paths, and no command-line
 arguments. RStudio and additional R packages are not required. The analysis
 code is marked as AI-generated for an initial exploration.
 
 See [evaluation/README.md](evaluation/README.md) for CSV columns, plot names,
-outlier filtering, candidate thresholds, and interpretation limits. The current
+outlier filtering and interpretation limits. The current
 BBFS implementation alternates complete source/target layers; it does not yet
 use the work-balanced direction choice requested by exercise sheet 1.
 
@@ -174,7 +165,7 @@ tell CMake to use them.  For this, edit the
 
   * if you want to add your own command line application add a `.cpp`
     file to the folder `cli/` and to `set(EXECUTABLE_FILES ...)` in the [cli/CMakeLists.txt](cli/CMakeLists.txt)
-  * `graph_properties` is registered separately in `cli/CMakeLists.txt` because its source is in `evaluation/graph_properties.cpp`.
+  * `degrees` is registered separately in `cli/CMakeLists.txt`; its source is in `cli/measurements/degrees.cpp`.
   * if you want to modify the framework, add header and source files to
     `framework/include/framework` and `framework/src/` and add them to
     `set(HEADERS ...)` and `set(SOURCE_FILES ...)` in [framework/CMakeLists.txt](framework/CMakeLists.txt)

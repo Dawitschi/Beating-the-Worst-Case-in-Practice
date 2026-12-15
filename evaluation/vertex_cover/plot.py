@@ -1,7 +1,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
-df = pd.read_csv("dominance_log.csv")
+df = pd.read_csv("../csvFiles/AlgoValues/dominance_log.csv")
 
 df["ratio"] = df["largest_comp_size"] / df["orig_nodes"]
 
