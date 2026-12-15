@@ -4,9 +4,10 @@ set(EXECUTABLE_FILES
     convert_to_edgelist.cpp
     graph_generator.cpp
         algorithms/run_dominance.cpp
-    run_dominance_with_diff_var.cpp
+        algorithms/run_dominance_with_diff_var.cpp
         algorithms/bbfs.cpp
         measurements/run_locality.cpp
+        measurements/run_girg_exp.cpp
 )
 
 foreach (file ${EXECUTABLE_FILES})
