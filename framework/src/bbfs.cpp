@@ -54,6 +54,43 @@ SearchResult bfs(const Graph& G, node source, node target) {
     return result;
 }
 
+std::vector<unsigned> bfs_distances(const Graph& G, node source) {
+    // Every reachable vertex is at most G.n() - 1 edges away.
+    const unsigned unvisited = G.n();
+    std::vector<unsigned> distance(G.n(), unvisited);
+    std::queue<node> queue;
+
+    distance[source] = 0;
+    queue.push(source);
+
+    while (!queue.empty()) {
+        const node v = queue.front();
+        queue.pop();
+
+        for (node neighbor : G.neighbors(v)) {
+            if (distance[neighbor] != unvisited) {
+                continue;
+            }
+
+            distance[neighbor] = distance[v] + 1;
+            queue.push(neighbor);
+        }
+    }
+
+    return distance;
+}
+
+FarthestResult bfs_farthest(const Graph& G, node source) {
+    const auto distance = bfs_distances(G, source);
+    node farthest = source;
+    for (node v = 0; v < G.n(); ++v) {
+        if (distance[v] != G.n() && distance[v] > distance[farthest]) {
+            farthest = v;
+        }
+    }
+    return {farthest, distance[farthest]};
+}
+
 // Find a shortest path by searching from both endpoints, alternating complete
 // source and target BFS layers. Each side has its own visited set and parent
 // map. Stop when a newly discovered node has already been found by the other

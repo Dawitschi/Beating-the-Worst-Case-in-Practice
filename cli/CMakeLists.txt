@@ -6,6 +6,7 @@ set(EXECUTABLE_FILES
         algorithms/run_dominance.cpp
         algorithms/run_dominance_with_diff_var.cpp
         algorithms/bbfs.cpp
+        algorithms/run_ifub.cpp
         measurements/run_locality.cpp
         measurements/run_girg_exp.cpp
 )
