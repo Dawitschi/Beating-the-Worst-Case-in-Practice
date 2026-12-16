@@ -17,6 +17,9 @@ foreach (file ${EXECUTABLE_FILES})
     target_link_libraries(${executable} PRIVATE framework cli11)
 endforeach ()
 
+find_package(Threads REQUIRED)
+target_link_libraries(run_ifub PRIVATE Threads::Threads)
+
 add_executable(degrees measurements/degrees.cpp)
 target_link_libraries(degrees PRIVATE framework cli11)
 

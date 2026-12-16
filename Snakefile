@@ -64,3 +64,28 @@ rule plot:
         f"{RESULTS}/heterogeneity_vs_locality.png"
     shell:
         "rtk proxy Rscript {input.script:q} {input.degrees:q} {input.locality:q} {input.bfs:q} {output:q}"
+
+
+rule ifub:
+    input:
+        graphs=sorted(str(path) for path in Path(GRAPH_DIR).rglob("*.gr")),
+        executable=f"{BUILD}/cli/run_ifub"
+    output:
+        f"{RESULTS}/ifub_results.csv"
+    threads:
+        int(config.get("ifub_workers", 4))
+    params:
+        graphs=GRAPH_DIR
+    shell:
+        "rtk proxy {input.executable:q} {params.graphs:q} --workers {threads} --output {output:q}"
+
+
+rule plot_ifub:
+    input:
+        script="evaluation/plottingScripts/ifub_bfs_percentage.R",
+        results=config.get("ifub_csv", "evaluation/csvFiles/AlgoValues/ifub_results.csv"),
+        structure=config.get("ifub_structure", "evaluation/csvFiles/graphValues/graph-summary.csv")
+    output:
+        f"{RESULTS}/ifub_bfs_percentage.png"
+    shell:
+        "rtk proxy Rscript {input.script:q} {input.results:q} {input.structure:q} {output:q}"

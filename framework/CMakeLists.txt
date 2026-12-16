@@ -9,6 +9,7 @@ set(HEADERS
     include/framework/timer.hpp
     include/framework/random.hpp
     include/framework/bbfs.hpp
+    include/framework/ifub.hpp
     include/framework/dominance.hpp
     include/framework/dominance_with_diff_var.hpp
     include/framework/locality.hpp
@@ -27,6 +28,7 @@ set(SOURCE_FILES
     src/dominance.cpp
     src/dominance_with_diff_var.cpp
     src/bbfs.cpp
+    src/ifub.cpp
     src/global_clustering_coeff.cpp
     src/local_clustering_coeff.cpp
     src/detour_distance.cpp
